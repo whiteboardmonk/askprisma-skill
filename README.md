@@ -1,9 +1,12 @@
-# askprisma — Claude Code Data Analysis Skill
+# askprisma — AI Data Analysis Skill
 
+[![npm version](https://img.shields.io/npm/v/askprisma-skill.svg)](https://www.npmjs.com/package/askprisma-skill)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-skill-blue)](https://github.com/anthropics/claude-code)
+[![Works with Claude Code](https://img.shields.io/badge/Claude%20Code-skill-blue)](https://github.com/anthropics/claude-code)
+[![Works with Gemini CLI](https://img.shields.io/badge/Gemini%20CLI-extension-4285F4)](https://github.com/google-gemini/gemini-cli)
+[![Works with Codex CLI](https://img.shields.io/badge/Codex%20CLI-skill-412991)](https://github.com/openai/codex)
 
-Business data analysis skill for Claude Code. Turns raw data into actionable business intelligence — from CSV exploration to professional PDF reports.
+Business data analysis skill for AI coding agents. Turns raw data into actionable business intelligence — from CSV exploration to professional PDF reports. Works with Claude Code, Gemini CLI, Codex CLI, OpenCode, and any agent that reads `~/.claude/skills/`.
 
 ---
 
@@ -21,38 +24,45 @@ Business data analysis skill for Claude Code. Turns raw data into actionable bus
 
 ## Installation
 
-### Quickest: npx (installs for all detected agents)
+### Option 1 — npx (installs for all detected agents at once)
 
 ```bash
 npx askprisma-skill
 ```
 
-This automatically installs the skill for every AI coding agent detected on your machine:
+Detects which AI tools are present and copies the skill into each one's standard directory:
 
-| Tool | Install Path |
+| Agent | Install Path |
 |---|---|
 | Claude Code / cowork | `~/.claude/skills/askprisma/` |
 | Gemini CLI | `~/.gemini/extensions/askprisma/` |
 | Codex CLI | `~/.codex/skills/askprisma/` |
 | OpenCode | `~/.config/opencode/skills/askprisma/` |
 
-### Via the skills CLI (Vercel)
+### Option 2 — npx skills add (Vercel skills ecosystem)
 
 ```bash
-npx skills add askprisma-skill
+npx skills add whiteboardmonk/askprisma-skill
 ```
 
-### Manual symlink (Claude Code only)
+Or install for a specific agent only:
 
 ```bash
-ln -s $(npx --yes askprisma-skill --print-dir) ~/.claude/skills/askprisma
+npx skills add whiteboardmonk/askprisma-skill --agent claude
+npx skills add whiteboardmonk/askprisma-skill --agent cursor
 ```
 
-### Local dev / from source
+Preview what will be installed without installing:
+
+```bash
+npx skills add whiteboardmonk/askprisma-skill --list
+```
+
+### Option 3 — Manual (Claude Code only)
 
 ```bash
 git clone https://github.com/whiteboardmonk/askprisma-skill
-node askprisma-skill/bin/install.js
+ln -s "$PWD/askprisma-skill/skills/askprisma" ~/.claude/skills/askprisma
 ```
 
 ---
@@ -61,20 +71,20 @@ node askprisma-skill/bin/install.js
 
 ### Basic analysis
 ```
-/askprisma "What are the main trends in sales_data.csv?"
+/askprisma What are the main trends in sales_data.csv?
 ```
 
-### SQL database
+### With a focused question
 ```
-/askprisma "Analyze customer retention using postgresql://user:pass@host/db"
-```
-
-### With report
-```
-/askprisma "Segment our customers and generate an executive summary PDF"
+/askprisma Which product categories are driving churn this quarter?
 ```
 
-After analysis completes, Claude will ask if you want a PDF. Choose from:
+### Request a PDF report upfront
+```
+/askprisma Segment our customers and generate an executive summary PDF
+```
+
+After analysis completes, the agent will ask if you want a PDF. Choose from:
 - **Executive Summary** — 1-2 pages for leadership
 - **Comprehensive Report** — full analysis with methodology
 - **Slide Presentation** — visual PDF in 16:9 format
@@ -90,15 +100,13 @@ All artifacts are saved to `./askprisma-outputs/` in your working directory:
 
 ---
 
-## Requirements
-
-Install Python dependencies:
+## Python Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Or install individually:
+Or individually:
 ```bash
 pip install pandas numpy matplotlib seaborn scipy scikit-learn statsmodels openpyxl reportlab Pillow
 ```
@@ -115,7 +123,7 @@ askprisma-skill/
 │   └── plugin.json                  # Claude plugin manifest
 ├── skills/
 │   └── askprisma/
-│       ├── SKILL.md                 # Skill instructions for Claude
+│       ├── SKILL.md                 # Skill instructions (frontmatter + content)
 │       ├── references/
 │       │   ├── coding-patterns.md   # Python coding conventions
 │       │   ├── business-translation.md  # Technical-to-business translation guide
@@ -123,7 +131,7 @@ askprisma-skill/
 │       └── scripts/
 │           └── generate_report.py   # PDF generator (standalone CLI)
 ├── gemini-extension.json            # Gemini CLI extension manifest
-├── package.json                     # npm package definition
+├── package.json                     # npm package (agents.skills field for npx skills add)
 ├── LICENSE
 ├── README.md
 ├── CHANGELOG.md
@@ -132,15 +140,7 @@ askprisma-skill/
 
 ---
 
-## Local Development
-
-Test the skill locally without installing:
-
-```bash
-claude --plugin-dir /path/to/askprisma-skill
-```
-
-Test the PDF generator standalone:
+## Testing the PDF Generator Standalone
 
 ```bash
 python skills/askprisma/scripts/generate_report.py \
