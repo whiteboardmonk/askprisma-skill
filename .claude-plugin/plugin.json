@@ -1,0 +1,13 @@
+{
+  "name": "askprisma",
+  "version": "1.0.0",
+  "description": "Business data analysis skill. Explore data, plan analysis, write Python code, synthesize business insights, generate PDF reports.",
+  "author": {
+    "name": "AskPrisma",
+    "url": "https://github.com/whiteboardmonk"
+  },
+  "homepage": "https://github.com/whiteboardmonk/askprisma-skill",
+  "repository": "https://github.com/whiteboardmonk/askprisma-skill",
+  "license": "MIT",
+  "keywords": ["data-analysis", "business-intelligence", "pdf-reports", "pandas", "visualization"]
+}
