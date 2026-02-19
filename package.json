@@ -1,14 +1,23 @@
 {
   "name": "askprisma-skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Business data analysis skill for Claude Code, Gemini CLI, Codex, OpenCode and other AI coding agents.",
   "bin": {
     "askprisma-skill": "bin/install.js"
+  },
+  "agents": {
+    "skills": [
+      {
+        "name": "askprisma",
+        "path": "./skills/askprisma"
+      }
+    ]
   },
   "keywords": [
     "claude-skill",
     "agent-skills",
     "ai-skill",
+    "skills",
     "data-analysis",
     "business-intelligence",
     "pdf-reports",
@@ -24,7 +33,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/whiteboardmonk/askprisma-skill"
+    "url": "git+https://github.com/whiteboardmonk/askprisma-skill.git"
   },
   "homepage": "https://github.com/whiteboardmonk/askprisma-skill",
   "engines": {

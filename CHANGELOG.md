@@ -2,7 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.0.0] — 2025-02-19
+## [1.1.0] — 2026-02-19
+
+### Added
+- `bin/install.js`: cross-platform npx installer — copies skill to Claude Code, Gemini CLI, Codex CLI, and OpenCode in one command
+- `gemini-extension.json`: Gemini CLI extension manifest for automatic discovery
+- `agents.skills` field in `package.json` for `npx skills add whiteboardmonk/askprisma-skill` compatibility (Vercel skills ecosystem)
+- `--print-dir` flag on installer for manual symlink workflows
+
+### Changed
+- README rewritten: multi-tool framing, npm/Gemini/Codex badges, cleaner usage examples, corrected install instructions
+- Removed speculative "Via the skills CLI" placeholder; replaced with working `npx skills add` instructions
+- Version bumped to 1.1.0 in `package.json` and `plugin.json`
+- Fixed CHANGELOG date (was 2025, now 2026)
+
+## [1.0.0] — 2026-02-19
 
 ### Added
 - 5-phase analysis workflow: data discovery, planning, execution, synthesis, report generation
