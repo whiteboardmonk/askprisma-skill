@@ -5,3 +5,4 @@ __pycache__/
 askprisma-outputs/
 *.pdf
 *.png
+node_modules/

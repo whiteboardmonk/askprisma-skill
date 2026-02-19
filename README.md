@@ -21,33 +21,38 @@ Business data analysis skill for Claude Code. Turns raw data into actionable bus
 
 ## Installation
 
-### Option A: Direct symlink (works immediately)
+### Quickest: npx (installs for all detected agents)
 
 ```bash
-# From your project directory
-ln -s /Users/$USER/Projects/askprisma-skill/skills/askprisma ~/.claude/skills/askprisma
+npx askprisma-skill
 ```
 
-Then invoke with:
-```
-/askprisma "analyze my data"
-```
+This automatically installs the skill for every AI coding agent detected on your machine:
 
-### Option B: Plugin install (coming soon)
+| Tool | Install Path |
+|---|---|
+| Claude Code / cowork | `~/.claude/skills/askprisma/` |
+| Gemini CLI | `~/.gemini/extensions/askprisma/` |
+| Codex CLI | `~/.codex/skills/askprisma/` |
+| OpenCode | `~/.config/opencode/skills/askprisma/` |
 
-```bash
-/plugin marketplace add whiteboardmonk/askprisma-skill
-```
-
-Then invoke with:
-```
-/askprisma:askprisma "analyze my data"
-```
-
-### Option C: Local dev test
+### Via the skills CLI (Vercel)
 
 ```bash
-claude --plugin-dir ./askprisma-skill
+npx skills add askprisma-skill
+```
+
+### Manual symlink (Claude Code only)
+
+```bash
+ln -s $(npx --yes askprisma-skill --print-dir) ~/.claude/skills/askprisma
+```
+
+### Local dev / from source
+
+```bash
+git clone https://github.com/whiteboardmonk/askprisma-skill
+node askprisma-skill/bin/install.js
 ```
 
 ---
@@ -104,8 +109,10 @@ pip install pandas numpy matplotlib seaborn scipy scikit-learn statsmodels openp
 
 ```
 askprisma-skill/
+├── bin/
+│   └── install.js                   # npx cross-platform installer
 ├── .claude-plugin/
-│   └── plugin.json                  # Plugin manifest
+│   └── plugin.json                  # Claude plugin manifest
 ├── skills/
 │   └── askprisma/
 │       ├── SKILL.md                 # Skill instructions for Claude
@@ -115,6 +122,8 @@ askprisma-skill/
 │       │   └── report-styles.md     # PDF report JSON schemas
 │       └── scripts/
 │           └── generate_report.py   # PDF generator (standalone CLI)
+├── gemini-extension.json            # Gemini CLI extension manifest
+├── package.json                     # npm package definition
 ├── LICENSE
 ├── README.md
 ├── CHANGELOG.md

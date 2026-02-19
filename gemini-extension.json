@@ -1,0 +1,11 @@
+{
+  "name": "askprisma",
+  "version": "1.0.0",
+  "description": "Business data analysis skill — explore data, write code, synthesize insights, generate PDF reports.",
+  "skills": [
+    {
+      "name": "askprisma",
+      "path": "skills/askprisma"
+    }
+  ]
+}
